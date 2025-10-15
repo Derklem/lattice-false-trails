@@ -4,59 +4,64 @@ from urllib.parse import urlparse
 from typing import Optional
 import requests
 
+_MAX_ROBOTS_BYTES = 256_000  # avoid huge downloads
+
 class RobotsGuard:
-    def __init__(self, respect: bool = True, cache_minutes: int = 60, session: Optional[requests.Session] = None):
+    """
+    Minimal robots.txt guardian with per-domain cache.
+    - respects: if False, always allow
+    - cache_minutes: refetch policy file after this many minutes
+    - session: optional requests.Session to reuse connection/headers
+    """
+    def __init__(self, respect: bool = True, cache_minutes: int = 60,
+                 session: Optional[requests.Session] = None):
         self.respect = respect
         self.cache_minutes = cache_minutes
         self.session = session or requests.Session()
-        self.cache = {}
-        self.lock = threading.Lock()
+        self._cache: dict[str, dict[str, object]] = {}  # { base: {"ts": float, "txt": str} }
+        self._lock = threading.Lock()
 
     def _fetch_robots_txt(self, base_url: str) -> str:
-        """Fetch and cache robots.txt content."""
         try:
-            parsed = urlparse(base_url)
-            robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
-            r = self.session.get(robots_url, timeout=8)
-            if r.status_code == 200:
-                return r.text
+            r = self.session.get(f"{base_url}/robots.txt", timeout=8, allow_redirects=True)
+            if r.status_code == 200 and r.headers.get("content-type","").lower().startswith("text"):
+                text = r.text
+                if len(text.encode("utf-8", errors="ignore")) <= _MAX_ROBOTS_BYTES:
+                    return text
         except Exception:
             pass
+        # For 404/403/timeout/etc: default to allowing (defensive, low-rate tool)
         return ""
 
     def disallow(self, url: str) -> bool:
-        """Check if URL is disallowed by robots.txt."""
+        """Return True if robots.txt disallows fetching `url`."""
         if not self.respect:
             return False
 
         parsed = urlparse(url)
-        base_url = f"{parsed.scheme}://{parsed.netloc}"
-        
+        base = f"{parsed.scheme}://{parsed.netloc}"
+        path = parsed.path or "/"
         now = time.time()
-        with self.lock:
-            cache_entry = self.cache.get(base_url)
-            if not cache_entry or now - cache_entry["timestamp"] > self.cache_minutes * 60:
-                robots_content = self._fetch_robots_txt(base_url)
-                self.cache[base_url] = {
-                    "timestamp": now,
-                    "content": robots_content
-                }
-            else:
-                robots_content = cache_entry["content"]
 
-        # Simple robots.txt parsing - only check root paths for this tool
-        if not parsed.path or parsed.path in ('/', ''):
+        with self._lock:
+            entry = self._cache.get(base)
+            if not entry or (now - entry["ts"] > self.cache_minutes * 60):
+                txt = self._fetch_robots_txt(base)
+                self._cache[base] = {"ts": now, "txt": txt}
+            else:
+                txt = entry["txt"]  # type: ignore[assignment]
+
+        # root paths are always allowed
+        if path in ("", "/"):
             return False
 
-        for line in robots_content.splitlines():
+        # Very simple parser: only Disallow lines, no UA sections (good enough for our slow tool)
+        for line in str(txt).splitlines():
             line = line.strip()
-            if not line or line.startswith('#'):
+            if not line or line.startswith("#"):
                 continue
-            if line.lower().startswith('disallow:'):
-                try:
-                    rule = line.split(':', 1)[1].strip()
-                    if rule and parsed.path.startswith(rule):
-                        return True
-                except IndexError:
-                    continue
+            if line.lower().startswith("disallow:"):
+                rule = line.split(":", 1)[1].strip()
+                if rule and path.startswith(rule):
+                    return True
         return False
