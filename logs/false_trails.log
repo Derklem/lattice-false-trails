@@ -1,0 +1,68 @@
+2025-10-14 22:16:35,244 INFO Starting main loop: 45-120s intervals, 1 parallel, 40/hour
+2025-10-14 22:16:35,974 INFO GET https://www.gutenberg.org/ -> 200 (27842 bytes) [#1/40]
+2025-10-14 22:16:35,977 INFO Test cycle 1/3 complete. Sleeping 45.1s
+2025-10-14 22:17:21,791 INFO GET https://www.gutenberg.org/ -> 200 (27842 bytes) [#2/40]
+2025-10-14 22:17:21,793 INFO Test cycle 2/3 complete. Sleeping 77.9s
+2025-10-14 22:18:40,118 INFO GET https://www.loc.gov/ -> 200 (202606 bytes) [#3/40]
+2025-10-14 22:18:40,120 INFO Test completed successfully
+2025-10-15 11:18:55,991 INFO Cycle 1 complete: 0/1 successful
+2025-10-15 11:18:55,994 INFO Sleeping 90.2s until next cycle
+2025-10-15 11:20:16,001 INFO Shutdown requested. Ran for 0.02 hours, 1 cycles
+2025-10-15 11:20:19,526 INFO SUCCESS https://www.loc.gov/ -> 200 (202586 bytes) [1/40]
+2025-10-15 11:20:19,528 INFO Cycle 1: 1/1 successful
+2025-10-15 11:20:19,529 INFO Sleeping 103.7s
+2025-10-15 11:22:03,320 INFO SUCCESS https://www.loc.gov/ -> 200 (202586 bytes) [2/40]
+2025-10-15 11:22:03,323 INFO Cycle 2: 1/1 successful
+2025-10-15 11:22:03,323 INFO Sleeping 81.0s
+2025-10-15 11:23:24,747 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [3/40]
+2025-10-15 11:23:24,750 INFO Cycle 3: 1/1 successful
+2025-10-15 11:23:24,750 INFO Sleeping 71.9s
+2025-10-15 11:24:36,814 INFO SUCCESS https://www.loc.gov/ -> 200 (202586 bytes) [4/40]
+2025-10-15 11:24:36,818 INFO Cycle 4: 1/1 successful
+2025-10-15 11:24:36,818 INFO Sleeping 108.4s
+2025-10-15 11:26:25,305 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [5/40]
+2025-10-15 11:26:25,309 INFO Cycle 5: 1/1 successful
+2025-10-15 11:26:25,310 INFO Sleeping 106.9s
+2025-10-15 11:28:12,257 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [6/40]
+2025-10-15 11:28:12,259 INFO Cycle 6: 1/1 successful
+2025-10-15 11:28:12,259 INFO Sleeping 107.3s
+2025-10-15 11:30:21,153 WARNING FAILED https://www.loc.gov/: ('Connection aborted.', RemoteDisconnected('Remote
+2025-10-15 11:30:21,154 INFO Cycle 7: 0/1 successful
+2025-10-15 11:30:21,154 INFO Sleeping 67.6s
+2025-10-15 11:31:28,750 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [7/40]
+2025-10-15 11:31:28,751 INFO Cycle 8: 1/1 successful
+2025-10-15 11:31:28,751 INFO Sleeping 62.6s
+2025-10-15 11:32:31,391 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [8/40]
+2025-10-15 11:32:31,392 INFO Cycle 9: 1/1 successful
+2025-10-15 11:32:31,392 INFO Sleeping 88.5s
+2025-10-15 11:34:00,347 INFO SUCCESS https://www.loc.gov/ -> 200 (202608 bytes) [9/40]
+2025-10-15 11:34:00,348 INFO Cycle 10: 1/1 successful
+2025-10-15 11:34:00,348 INFO Sleeping 53.1s
+2025-10-15 11:34:53,465 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [10/40]
+2025-10-15 11:34:53,466 INFO Cycle 11: 1/1 successful
+2025-10-15 11:34:53,466 INFO Sleeping 92.4s
+2025-10-15 11:36:25,933 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [11/40]
+2025-10-15 11:36:25,935 INFO Cycle 12: 1/1 successful
+2025-10-15 11:36:25,935 INFO Sleeping 77.1s
+2025-10-15 11:37:43,092 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [12/40]
+2025-10-15 11:37:43,093 INFO Cycle 13: 1/1 successful
+2025-10-15 11:37:43,094 INFO Sleeping 107.5s
+2025-10-15 11:39:30,665 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [13/40]
+2025-10-15 11:39:30,666 INFO Cycle 14: 1/1 successful
+2025-10-15 11:39:30,666 INFO Sleeping 66.0s
+2025-10-15 11:40:36,741 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [14/40]
+2025-10-15 11:40:36,741 INFO Cycle 15: 1/1 successful
+2025-10-15 11:40:36,741 INFO Sleeping 134.7s
+2025-10-15 11:42:51,463 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [15/40]
+2025-10-15 11:42:51,464 INFO Cycle 16: 1/1 successful
+2025-10-15 11:42:51,464 INFO Sleeping 87.9s
+2025-10-15 11:44:40,979 WARNING FAILED https://www.loc.gov/: ('Connection aborted.', RemoteDisconnected('Remote
+2025-10-15 11:44:40,980 INFO Cycle 17: 0/1 successful
+2025-10-15 11:44:40,981 INFO Sleeping 58.4s
+2025-10-15 11:45:39,462 INFO SUCCESS https://developer.mozilla.org/en-US/ -> 200 (106525 bytes) [16/40]
+2025-10-15 11:45:39,463 INFO Cycle 18: 1/1 successful
+2025-10-15 11:45:39,465 INFO Sleeping 98.6s
+2025-10-15 11:47:18,399 INFO SUCCESS https://www.loc.gov/ -> 200 (202608 bytes) [17/40]
+2025-10-15 11:47:18,400 INFO Cycle 19: 1/1 successful
+2025-10-15 11:47:18,401 INFO Sleeping 116.5s
+2025-10-15 11:49:08,408 INFO Stopped after 0.48h, 19 cycles

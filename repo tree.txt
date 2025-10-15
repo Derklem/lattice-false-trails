@@ -1,0 +1,21 @@
+lattice-false-trails/
+  README.md
+  LICENSE
+  requirements.txt
+  config.example.yaml
+  false_trails/
+    __init__.py
+    runner.py
+    jitter.py
+    robots.py
+    storage.py
+    version.py
+  scripts/
+    install_systemd.sh
+    uninstall_systemd.sh
+    windows_task_create.ps1
+    windows_task_delete.ps1
+  tests/
+    test_jitter.py
+    test_config.py
+  .gitignore

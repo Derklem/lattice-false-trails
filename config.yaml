@@ -1,0 +1,22 @@
+targets:
+  - https://www.gutenberg.org/
+  - https://www.loc.gov/
+  - https://www.weather.gov/
+  - https://developer.mozilla.org/en-US/
+interval_seconds:
+  min: 45
+  max: 120
+session:
+  timeout_seconds: 12
+  follow_redirects: true
+  verify_tls: true
+robots:
+  respect: true
+  cache_minutes: 60
+runtime:
+  max_requests_per_hour: 40
+  parallelism: 1
+logging:
+  path: "./logs/false_trails.log"
+  rotate_mb: 5
+  keep: 5
